@@ -1,0 +1,3 @@
+[submodule "libvyt"]
+	path = libvyt
+	url = https://github.com/vytdev/vyt.git

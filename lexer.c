@@ -13,6 +13,9 @@ const char *ttype_name[_ttype_count] = {
   [T_NUMBER] = "number",
   [T_LINE]   = "line",
   [T_DASH]   = "dash",
+  [T_PLUS]   = "plus",
+  [T_TILDE]  = "tilde",
+  [T_COMMA]  = "comma",
 };
 
 
@@ -166,6 +169,16 @@ static void do_digit(lexer_t *L, token_t *T)
 }
 
 
+static void do_char(lexer_t *L, token_t *T, ttype_t type)
+{
+  int len = 0;
+  char ch = peek(0);
+  T->type = type;
+  T->len = count_len(len);
+  return;
+}
+
+
 void lex_next(lexer_t *L, token_t *T)
 {
   int len = 0;
@@ -188,16 +201,12 @@ void lex_next(lexer_t *L, token_t *T)
     return;
   }
 
-  if (ch == '\n') {
-    T->type = T_LINE;
-    T->len = count_len(len);
-    return;
-  }
-
-  if (ch == '-') {
-    T->type = T_DASH;
-    T->len = count_len(len);
-    return;
+  switch (ch) {
+    case '\n': do_char(L, T, T_LINE);       return;
+    case '-':  do_char(L, T, T_DASH);       return;
+    case '+':  do_char(L, T, T_PLUS);       return;
+    case '~':  do_char(L, T, T_TILDE);      return;
+    case ',':  do_char(L, T, T_COMMA);      return;
   }
 
   if (isalpha(ch)) {

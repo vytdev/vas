@@ -33,6 +33,9 @@ typedef enum {
   T_NUMBER,
   T_LINE,
   T_DASH,
+  T_PLUS,
+  T_TILDE,
+  T_COMMA,
   _ttype_count,
 } ttype_t;
 

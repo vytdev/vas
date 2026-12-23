@@ -41,7 +41,7 @@ DEF_ASM(mask) {
   val = parse_num(T);
 
   /* check bounds */
-  if (val > ((2<<16)-1)) {
+  if (val > ((1<<16)-1)) {
     printf("vas: warning: value too big; only including the first 16\n"
            "     bits: %#"PRIx64"\n\n", val & 0xFFFF);
     print_token(T);

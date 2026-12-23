@@ -16,7 +16,7 @@ DEF_ASM(bl) {
     val = -val;
 
   /* check bounds */
-  if (val > ((2<<25)-1) || val < -(2<<25)) {
+  if (val > ((1<<25)-1) || val < -(1<<25)) {
     printf("vas: warning: value too big; only including the first 26\n"
            "     bits: %#"PRIx64"\n\n", val & MASK_IMM26);
     print_token(T);

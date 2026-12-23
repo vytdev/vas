@@ -10,11 +10,11 @@ REL_CFLAGS=   -O2 -DNDEBUG
 REL_LDFLAGS=  -O2
 
 DBG_CFLAGS=   -Og -g -fsanitize=undefined -fno-sanitize-recover=all
-DBG_LDFLAGS=  -Og -g
+DBG_LDFLAGS=  -Og -g -fsanitize=undefined -fno-sanitize-recover=all
 
 
 
-SRC=  main.c
+SRC=  main.c util.c util_vgetopt.c
 OBJ=  $(SRC:.c=.o)
 DEP=  $(OBJ:.o=.d)
 TRG=  vas

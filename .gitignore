@@ -2,6 +2,7 @@
 .*.swp
 
 *.o
+*.d
 vas
 
 a.out

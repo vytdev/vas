@@ -1,3 +1,10 @@
+/*
+ * util.h -- vas function utilities.
+ *
+ * Copyright (C) 2026 Vincent Yanzee J. Tan
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #ifndef VAS_UTIL_
 #define VAS_UTIL_ 1
 

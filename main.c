@@ -1,3 +1,10 @@
+/*
+ * vas -- An assembler for vyt.
+ *
+ * Copyright (C) 2026 Vincent Yanzee J. Tan
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -17,12 +24,12 @@ static int do_main_file(char *inname, char *outname)
   else
     infile = fopen(inname, "rb");
   if (!infile || ferror(infile))
-    die("Could not open file: %s\n", inname);
+    die("could not open file: %s\n", inname);
 
   /* open the output file */
   outfile = fopen(outname ? outname : "a.out", "wb");
   if (!outfile || ferror(outfile))
-    die("Could not open output file: %s\n", outname);
+    die("could not open output file: %s\n", outname);
 
   /* TODO: actual stuff */
   src = read_ascii(infile, &len);
@@ -34,16 +41,23 @@ static int do_main_file(char *inname, char *outname)
 
 
 /* Show CLI help. */
-static void show_help(void)
+static void show_help(FILE *f)
 {
-  printf("usage: %s [option...] [file | -]\n", argv0);
-  printf(
-  "If file is not given, or if -, read stdin.\n"
-  "\n"
-  "  -h, --help              show this help\n"
-  "  -o, --output BINFILE    name of codegen output (default: a.out)\n"
-  "\n"
-  "Report bugs to <https://github.com/vytdev/vas>\n"
+  fprintf(f, "Usage: %s [OPTIONS] [FILE | -]\n", argv0);
+  fprintf(f, "%s",
+"If FILE is not given, or if -, read stdin."                                "\n"
+                                                                            "\n"
+"An assembler for vyt (WIP)"                                                "\n"
+                                                                            "\n"
+"Options:"                                                                  "\n"
+"  -h, --help              show this help"                                  "\n"
+"  -o, --output NAME       name of codegen output (default: a.out)"         "\n"
+                                                                            "\n"
+"Report bugs to <https://github.com/vytdev/vas/>"                           "\n"
+"See also: <https://github.com/vytdev/vyt/>"                                "\n"
+                                                                            "\n"
+"Copyright (C) 2026 Vincent Yanzee J. Tan"                                  "\n"
+"Licensed under GPLv3+ <https://gnu.org/licenses/gpl.html>."                "\n"
   );
 }
 
@@ -64,13 +78,13 @@ int main(int argc, char **argv)
   while ((opt = vgetopt(argc, argv, opts)) != VOPT_END)
     switch (opt) {
       case 'h':
-        show_help();
+        show_help(stdout);
         return 0;
       case 'o':
         outname = v_arg;
         break;
       case VOPT_INVAL:
-        msg("Use '--help' for more info.\n");
+        msg("use '--help' for more info.\n");
         return 1;
       default: /* unlikely */
         die("wtf; tell vytdev abt this!!\n");

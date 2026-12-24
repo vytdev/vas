@@ -1,3 +1,10 @@
+/*
+ * util_getopt.c -- Implementation of vgetopt.
+ *
+ * Copyright (C) 2026 Vincent Yanzee J. Tan
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>

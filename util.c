@@ -1,3 +1,10 @@
+/*
+ * util.c -- vas function utilities.
+ *
+ * Copyright (C) 2026 Vincent Yanzee J. Tan
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -17,7 +24,7 @@ void die(const char *fmt, ...)
   va_start(args, fmt);
   fprintf(stderr, "%s: ", argv0);
   vfprintf(stderr, fmt, args);
-  fprintf(stderr, "%s: Aborting...\n", argv0);
+  fprintf(stderr, "%s: aborting...\n", argv0);
   va_end(args);
   exit(1);
 }

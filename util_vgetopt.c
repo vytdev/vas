@@ -173,7 +173,7 @@ int vgetopt(int new_argc, char **new_argv, vopt_t *opts)
   curr = argv[idx++];
 
   /* positional arg */
-  if (curr[0] != '-') {
+  if (curr[0] != '-' || curr[1] == '\0') {
     v_argv[v_argc++] = curr;
     goto begin;        /* consume all positionals */
   }

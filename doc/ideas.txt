@@ -1,0 +1,58 @@
+note: track one global constant table per assembly
+
+
+
+emitter vals:
+
+.float32
+.float64
+.byte V
+.half V
+.word V
+.dword V
+
+.incbin FILE
+
+.ascii STR
+.asciz STR
+.space SIZE, FILL (reserve bytes)
+.align ALIGN (insert padding)
+.org POS (move output pos)
+
+
+
+
+preprocessor:
+
+.equ NAME, EVALED_EXPR (define constants; preproc)
+.include FILE (include another assembly file)
+
+.if
+.elif
+.else
+.endif
+
+.error STR
+.warning STR
+.end
+
+.ident NAME
+
+.macro name arg1 arg2
+  \arg1 \arg2
+.endm
+
+.rep COUNT
+  ;stuff
+.endr
+
+
+
+format-specific:
+
+.global SYMB
+.extern SYMB
+.local SYMB
+.weak SYMB
+
+.section SECTION

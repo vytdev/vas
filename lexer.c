@@ -171,7 +171,7 @@ static void identify_token(lexer_t *restrict L, token_t *restrict T)
   }
 
   /* unknown token */
-  chis (L, !viswhite(ch) && ch != ';')
+  chis (L, ch = peek(L), !viswhite(ch) && ch != ';')
     advance(L, T);
   lex_set(L, LEX_BAD_TOK);
 }

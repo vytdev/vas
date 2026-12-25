@@ -9,6 +9,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "diagnostics.h"
+#include "lexer.h"
 #include "util.h"
 
 
@@ -31,10 +33,16 @@ static int do_main_file(char *inname, char *outname)
   if (!outfile || ferror(outfile))
     die("could not open output file: %s\n", outname);
 
-  /* TODO: actual stuff */
   src = read_ascii(infile, &len);
-  fwrite(src, 1, len, stdout);
-  fwrite(src, 1, len, outfile);
+
+  /* print tokens */
+  lexer_t L;
+  token_t T;
+  lex_init(&L, inname, src, len);
+  while (!lex_isend(&L)) {
+    T = lex_next(&L);
+    diag_printtok(&T, "type: %d\n", T.type);
+  }
 
   return 0;
 }

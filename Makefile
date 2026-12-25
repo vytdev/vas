@@ -17,6 +17,7 @@ DBG_LDFLAGS=  -Og -g -fsanitize=undefined -fno-sanitize-recover=all
 
 
 SRC= \
+    diagnostics.c \
     lexer.c \
     main.c \
     util.c \

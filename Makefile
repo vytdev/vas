@@ -1,6 +1,8 @@
 
-CC=       gcc
-RM=       rm -f
+MODE=   debug        # 'debug' or 'release'
+
+CC=     gcc
+RM=     rm -f
 
 CFLAGS=       -MMD -MP -std=c11 -Wall \
               -Wextra -Werror -Wconversion
@@ -14,13 +16,18 @@ DBG_LDFLAGS=  -Og -g -fsanitize=undefined -fno-sanitize-recover=all
 
 
 
-SRC=  main.c util.c util_vgetopt.c
+SRC= \
+    lexer.c \
+    main.c \
+    util.c \
+    util_vgetopt.c
+
 OBJ=  $(SRC:.c=.o)
 DEP=  $(OBJ:.o=.d)
 TRG=  vas
 
 
-default: debug
+default: $(MODE)
 release debug: $(TRG)
 
 release: CFLAGS+=  $(REL_CFLAGS)
@@ -39,11 +46,11 @@ $(TRG): $(OBJ)
 .PHONY: clean help echo
 
 clean:
-	$(RM) $(OBJ) $(TRG) $(DEP)
+	$(RM) $(OBJ) $(DEP) $(TRG)
 
 help:
 	@echo 'Targets:'
-	@echo '  default     Set to: debug'
+	@echo '  default     Set to: $(MODE)'
 	@echo '  release     Dist build.'
 	@echo '  debug       Development build.'
 	@echo
@@ -52,6 +59,8 @@ help:
 	@echo '  echo        Show make vars.'
 
 echo:
+	@echo 'MODE= $(MODE)'
+	@echo
 	@echo 'CC=   $(CC)'
 	@echo 'RM=   $(RM)'
 	@echo

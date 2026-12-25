@@ -1,0 +1,11 @@
+If:
+  PathMatch: .*\.(c|h)
+CompileFlags:
+  Add: [ -x, c, -std=c11, -Wall, -Wextra, -Wconversion ]
+Diagnostics:
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - performance-*
+    Remove:
+      - bugprone-easily-swappable-parameters

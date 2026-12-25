@@ -50,7 +50,7 @@ static void lex_increment(lexer_t *L)
       L->vcol = 1;
       break;
     case '\t':
-      L->vcol += TABSTOP - (L->vcol % TABSTOP);
+      L->vcol += TABSTOP - ((L->vcol - 1) % TABSTOP);
       break;
     default:
       L->vcol++;

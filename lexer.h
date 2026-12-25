@@ -103,10 +103,9 @@ token_t lex_next(lexer_t *restrict L);
 
 
 /* imma define what are these; without locale stuff */
-#define viswhite(c) ((c) == ' '  || (c) == '\t' || (c) == '\n' || \
-                     (c) == '\r' || (c) == '\v' || (c) == '\f')
 #define viscrlf(c)  ((c) == '\r' || (c) == '\n')
 #define visspace(c) ((c) == ' ' || (c) == '\t')
+#define viswhite(c) (viscrlf((c)) || visspace((c)))  /* no '\v' or '\f' */
 #define visdigit(c) ('0' <= (c) && (c) <= '9')
 #define visuplet(c) ('A' <= (c) && (c) <= 'Z')
 #define vislolet(c) ('a' <= (c) && (c) <= 'z')

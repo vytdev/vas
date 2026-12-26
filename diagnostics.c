@@ -16,7 +16,7 @@
 
 
 int dw_nwarn = 0;
-int dw_nerr = 0;
+int dw_nerror = 0;
 
 uint64_t dw_[(dw_num + 63) / 64];
 
@@ -31,10 +31,11 @@ static void message_v(token_t const *T, const char *tag,
 }
 
 
-/* Emits a warning/error. */
-static void emit_v(token_t const *T, int is_err, int id, va_list args)
+
+void dw_emit(token_t const *T, int is_err, int id, ...)
 {
   const char *fmt;
+  va_list args;
 
   /* check if id is enabled first */
   if (!is_err && !dw_get(id))
@@ -45,30 +46,32 @@ static void emit_v(token_t const *T, int is_err, int id, va_list args)
     is_err = 1;
   fmt = dw_getfmt(id);
 
+  va_start(args, id);
   message_v(T, is_err ? "error" : "warning", fmt, args);
+  va_end(args);
+
   if (is_err)
-    dw_nerr++;
+    dw_nerror++;
   else
     dw_nwarn++;
 }
 
 
-void dwarn(token_t const *T, int id, ...)
+void dw_printstats(void)
 {
-  va_list args;
-  va_start(args, id);
-  emit_v(T, 0, id, args);
-  va_end(args);
+  if (dw_nwarn > 0)
+    printf("Generated %u warnings.\n", dw_nwarn);
+  if (dw_nerror > 0)
+    printf("Found %u errors.\n", dw_nerror);
 }
 
 
-void derror(token_t const *T, int id, ...)
+void dw_reset(void)
 {
-  va_list args;
-  va_start(args, id);
-  emit_v(T, 1, id, args);
-  va_end(args);
+  dw_nwarn = 0;
+  dw_nerror = 0;
 }
+
 
 
 int dw_getid(char *name)
@@ -92,14 +95,6 @@ const char *dw_getfmt(int id)
   }
 }
 
-
-void dw_message(token_t const *T, const char *tag, const char *fmt, ...)
-{
-  va_list args;
-  va_start(args, fmt);
-  message_v(T, tag, fmt, args);
-  va_end(args);
-}
 
 
 void dw_printline(char *line, char *end)
@@ -149,17 +144,10 @@ void dw_printtok(token_t const *T)
 }
 
 
-void dw_printstats(void)
+void dw_message(token_t const *T, const char *tag, const char *fmt, ...)
 {
-  if (dw_nwarn > 0)
-    printf("Generated %u warning(s).\n", dw_nwarn);
-  if (dw_nerr > 0)
-    printf("Found %u error(s).\n", dw_nerr);
-}
-
-
-void dw_reset(void)
-{
-  dw_nwarn = 0;
-  dw_nerr = 0;
+  va_list args;
+  va_start(args, fmt);
+  message_v(T, tag, fmt, args);
+  va_end(args);
 }

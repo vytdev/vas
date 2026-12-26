@@ -13,8 +13,8 @@
 #include "lexer.h"
 
 
-extern int dw_nwarn;  /* number of emitted warnings */
-extern int dw_nerr;   /* number of emitted errors */
+extern int dw_nwarn;    /* number of emitted warnings */
+extern int dw_nerror;   /* number of emitted errors */
 
 
 /* diagnostic message ids */
@@ -35,11 +35,18 @@ extern uint64_t dw_[(dw_num + 63) / 64];
 #define dw_clr(idx)  (dw_[(idx) / 64] &= ~((uint64_t)1 << ((idx) % 64)))
 #define dw_get(idx) ((dw_[(idx) / 64] >> ((idx) % 64)) & 1)
 
-/* Emits a warning (recoverable error). */
-void dwarn(token_t const *T, int id, ...);
+#define dwarn(T,...)  (dw_emit((T),0,__VA_ARGS__)) /* recoverable error */
+#define derror(T,...) (dw_emit((T),1,__VA_ARGS__)) /* non-recoverable error */
 
-/* Emits an error (non-recoverable error). */
-void derror(token_t const *T, int id, ...);
+/* Emit a warning/error. */
+void dw_emit(token_t const *T, int is_err, int id, ...);
+
+/* Print diagnostics stats. */
+void dw_printstats(void);
+
+/* Reset diagnostics stats. */
+void dw_reset(void);
+
 
 /* Returns dw id from name, or -1 if unknown. */
 int dw_getid(char *name);
@@ -47,8 +54,6 @@ int dw_getid(char *name);
 /* Returns fmt from id, or NULL if unknown. */
 const char *dw_getfmt(int id);
 
-/* Print message with token info. */
-void dw_message(token_t const *T, const char *tag, const char *fmt, ...);
 
 /* Prints a line. */
 void dw_printline(char *line, char *end);
@@ -56,10 +61,7 @@ void dw_printline(char *line, char *end);
 /* Pretty-prints a token. */
 void dw_printtok(token_t const *T);
 
-/* Print diagnostics stats. */
-void dw_printstats(void);
-
-/* Reset diagnostics stats. */
-void dw_reset(void);
+/* Print message with token info. */
+void dw_message(token_t const *T, const char *tag, const char *fmt, ...);
 
 #endif /* VAS_DIAGNOSTICS_ */

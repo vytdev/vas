@@ -204,7 +204,7 @@ static token_t lex_tokenize(lexer_t *restrict L)
   T.vcol = L->vcol;
 
   /* end-of-source */
-  if ((L)->len <= (L)->pos) {
+  if (L->len <= L->pos) {
     T.type = T_EOF;
     lex_set(L, LEX_IS_END);
     return T;

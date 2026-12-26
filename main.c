@@ -50,8 +50,11 @@ static int do_main_file(char *inname, char *outname)
     printf("error = 1\n");
 
   dw_printstats();
-  return 0;
+
+  /* status code depends on whether there are errors */
+  return dw_nerror > 0 ? 1 : 0;
 }
+
 
 
 /* Show CLI help. */
@@ -95,6 +98,7 @@ static vopt_t opts[] = {
 };
 
 
+
 /* Set diagnostic flag. Sets DW_ERROR if diag = NULL. */
 static void set_diagnostic(char *diag)
 {
@@ -118,6 +122,7 @@ static void set_diagnostic(char *diag)
   if (clear)  dw_clr(id);
   else        dw_set(id);
 }
+
 
 
 int main(int argc, char **argv)

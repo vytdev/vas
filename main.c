@@ -34,6 +34,7 @@ static int do_main_file(char *inname, char *outname)
     die("could not open output file: %s\n", outname);
 
   src = read_ascii(infile, &len);
+  dw_reset();
 
   /* print tokens */
   lexer_t L;
@@ -41,9 +42,14 @@ static int do_main_file(char *inname, char *outname)
   lex_init(&L, inname, src, len);
   while (!lex_isend(&L)) {
     T = lex_next(&L);
-    diag_printtok(&T, "type: %d\n", T.type);
+    dw_message(&T, "info", "token type: %d\n", T.type);
+    dw_printtok(&T);
   }
 
+  if (dw_get(DW_ERROR))
+    printf("error = 1\n");
+
+  dw_printstats();
   return 0;
 }
 
@@ -60,6 +66,9 @@ static void show_help(FILE *f)
 "Options:"                                                                  "\n"
 "  -h, --help              show this help"                                  "\n"
 "  -o, --output NAME       name of codegen output (default: a.out)"         "\n"
+"  -W<DIAG>                enables diagnostic DIAG"                         "\n"
+"  -Wno-<DIAG>             disables diagnostic DIAG"                        "\n"
+"  -W                      alias for -Werror"                               "\n"
                                                                             "\n"
 "Report bugs to <https://github.com/vytdev/vas/>"                           "\n"
 "See also: <https://github.com/vytdev/vyt/>"                                "\n"
@@ -73,8 +82,34 @@ static void show_help(FILE *f)
 static vopt_t opts[] = {
   { 'h', VOPT_NOARG,  'h', "help"   },
   { 'o', VOPT_REQARG, 'o', "output" },
+  { 'W', VOPT_OPTARG, 'W', NULL     },
   { 0,0,0,0 },
 };
+
+
+/* Set diagnostic flag. Sets DW_ERROR if diag = NULL. */
+static void set_diagnostic(char *diag)
+{
+  int id;
+  int clear = 0;
+
+  if (!v_arg) {
+    dw_set(DW_ERROR);
+    return;
+  }
+
+  if (strncmp(diag, "no-", 3) == 0) {
+    clear = 1;
+    diag += 3;
+  }
+
+  id = dw_getid(diag);
+  if (id == DW_UNKNOWN)
+    die("unknown diagnostic: %s\n", diag);
+
+  if (clear)  dw_clr(id);
+  else        dw_set(id);
+}
 
 
 int main(int argc, char **argv)
@@ -91,15 +126,15 @@ int main(int argc, char **argv)
       case 'o':
         outname = v_arg;
         break;
+      case 'W':
+        set_diagnostic(v_arg);
+        break;
       case VOPT_INVAL:
         msg("use '--help' for more info.\n");
         return 1;
       default: /* unlikely */
         die("wtf; tell vytdev abt this!!\n");
     }
-
-
-  /* TODO: setup assembler stuff from options here */
 
 
   /* do positionals */

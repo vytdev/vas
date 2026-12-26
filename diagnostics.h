@@ -20,7 +20,7 @@ extern int dw_nerr;   /* number of emitted errors */
 /* diagnostic message ids */
 typedef enum {
 DW_UNKNOWN = -1,
-#define D(n,str_n,fmt)  DW_##n,
+#define D(n,str_n,fmt,helptext)  DW_##n,
 #include "dw.h"
 #undef D
 dw_num

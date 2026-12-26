@@ -9,11 +9,12 @@
    code or infos. */
 
 #ifndef D
-#define D(name,str_name,fmt)
+#define D(name,str_name,fmt,helptext)
 #endif
 
 /*  DW_<ID>     "cli-string"    "Message Format %d\n"  */
 
 
 /* DW_ERROR is required */
-D(ERROR,        "error",        "Include all errors\n")
+D(ERROR,        "error",        "Include all errors\n",
+    "turns all warnings into errors")

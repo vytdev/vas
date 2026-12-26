@@ -73,7 +73,7 @@ void derror(token_t const *T, int id, ...)
 
 int dw_getid(char *name)
 {
-  #define D(n,str_n,fmt) \
+  #define D(n,str_n,fmt,helptext) \
       if (strcmp((str_n), name) == 0) \
         return DW_##n;
   #include "dw.h"
@@ -85,7 +85,7 @@ int dw_getid(char *name)
 const char *dw_getfmt(int id)
 {
   switch (id) {
-    #define D(n,str_n,fmt) case DW_##n: return (fmt);
+    #define D(n,str_n,fmt,helptext) case DW_##n: return (fmt);
     #include "dw.h"
     #undef D
     default: return NULL;

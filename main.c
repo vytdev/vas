@@ -59,22 +59,30 @@ static void show_help(FILE *f)
 {
   fprintf(f, "Usage: %s [OPTIONS] [FILE | -]\n", argv0);
   fprintf(f, "%s",
-"If FILE is not given, or if -, read stdin."                                "\n"
-                                                                            "\n"
-"An assembler for vyt (WIP)"                                                "\n"
-                                                                            "\n"
-"Options:"                                                                  "\n"
-"  -h, --help              show this help"                                  "\n"
-"  -o, --output NAME       name of codegen output (default: a.out)"         "\n"
-"  -W<DIAG>                enables diagnostic DIAG"                         "\n"
-"  -Wno-<DIAG>             disables diagnostic DIAG"                        "\n"
-"  -W                      alias for -Werror"                               "\n"
-                                                                            "\n"
-"Report bugs to <https://github.com/vytdev/vas/>"                           "\n"
-"See also: <https://github.com/vytdev/vyt/>"                                "\n"
-                                                                            "\n"
-"Copyright (C) 2026 Vincent Yanzee J. Tan"                                  "\n"
-"Licensed under GPLv3+ <https://gnu.org/licenses/gpl.html>."                "\n"
+  "If FILE is not given, or if -, read stdin."                                "\n"
+                                                                              "\n"
+  "An assembler for vyt (WIP)"                                                "\n"
+                                                                              "\n"
+  "Options:"                                                                  "\n"
+  "  -h, --help              show this help"                                  "\n"
+  "  -o, --output NAME       name of codegen output (default: a.out)"         "\n"
+  "  -W                      alias for -Werror"                               "\n"
+  );
+
+  /* diagnostic options help */
+  #define D(n,str_n,fmt,helptext) \
+      fprintf(f, "  -W[no-]%-15s  %s\n", (str_n), (helptext));
+  #include "dw.h"
+  #undef D
+
+  /* footer */
+  fprintf(f, "%s",
+                                                                              "\n"
+  "Report bugs to <https://github.com/vytdev/vas/>"                           "\n"
+  "See also: <https://github.com/vytdev/vyt/>"                                "\n"
+                                                                              "\n"
+  "Copyright (C) 2026 Vincent Yanzee J. Tan"                                  "\n"
+  "Licensed under GPLv3+ <https://gnu.org/licenses/gpl.html>."                "\n"
   );
 }
 
